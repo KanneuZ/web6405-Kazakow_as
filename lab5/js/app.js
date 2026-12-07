@@ -53,7 +53,6 @@ class FormValidator {
         this.submitBtn = document.getElementById('submitBtn');
     }
 
-    // Показывает подсказку для поля
     showHint(fieldName, message) {
         const field = this.fields[fieldName];
         if (message) {
@@ -68,7 +67,6 @@ class FormValidator {
         }
     }
 
-    // Проверяет одно поле
     validateField(fieldName) {
         const field = this.fields[fieldName];
         const value = field.input.type === 'checkbox' ? field.input.checked : field.input.value;
@@ -77,7 +75,6 @@ class FormValidator {
         return !error;
     }
 
-    // Проверяет всю форму
     validateAll() {
         let isValid = true;
         for (const fieldName in this.fields) {
@@ -92,7 +89,6 @@ class FormValidator {
             const eventType = field.input.type === 'checkbox' ? 'change' : 'input';
             
             field.input.addEventListener(eventType, () => {
-                // Показываем ошибку только если пользователь уже начал вводить
                 if (field.input.value || field.input.checked) {
                     this.validateField(fieldName);
                 }
@@ -122,7 +118,6 @@ class FormValidator {
         });
     }
 
-    // Показывает статус отправки
     showStatus(message, type) {
         this.status.textContent = message;
         this.status.className = `form__status form__status--${type}`;
@@ -131,7 +126,7 @@ class FormValidator {
     async submitToServer(userData) {
         this.submitBtn.disabled = true;
         this.showStatus('Отправка данных...', 'loading');
-    
+
         try {
             const response = await fetch('http://localhost:3000/users', {
                 method: 'POST',
@@ -143,11 +138,11 @@ class FormValidator {
                     timestamp: userData.timestamp
                 })
             });
-    
+
             if (!response.ok) {
                 throw new Error(`Ошибка сервера: ${response.status}`);
             }
-    
+
             const result = await response.json();
             console.log('Данные успешно сохранены на сервере:', result);
             this.showStatus('Данные успешно отправлены на сервер!', 'success');
@@ -166,7 +161,6 @@ class FormValidator {
     }
 }
 
-// ===== Инициализация =====
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
     if (loginForm) {

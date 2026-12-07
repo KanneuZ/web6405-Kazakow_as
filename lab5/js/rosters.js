@@ -1,9 +1,9 @@
 class RostersLoader {
     constructor() {
-        this.apiUrl = 'http://localhost:3000/rosters'; // Порт 8000 для mock-json-server
+        this.apiUrl = 'http://localhost:3000/rosters';
         this.updateInterval = 5 * 60 * 1000;
         this.timerId = null;
-        
+
         this.loader = document.getElementById('rosters-loader');
         this.errorBox = document.getElementById('rosters-error');
         this.table = document.getElementById('rosters-table');
@@ -19,12 +19,19 @@ class RostersLoader {
 
         try {
             const response = await fetch(this.apiUrl);
-            
+
             if (!response.ok) {
                 throw new Error(`HTTP ошибка: ${response.status} ${response.statusText}`);
             }
-            
-            const data = await response.json();
+
+            const json = await response.json();
+            // mock-json-server оборачивает ответ в объект { "data": [...] }
+            const data = Array.isArray(json) ? json : json.data;
+
+            if (!Array.isArray(data)) {
+                throw new Error('Неверный формат данных от сервера');
+            }
+
             this.renderTable(data);
             this.updateMeta(data.length);
             console.log(`Данные ростеров обновлены: ${new Date().toLocaleTimeString()}`);
@@ -38,7 +45,7 @@ class RostersLoader {
 
     renderTable(data) {
         this.tbody.innerHTML = '';
-        
+
         if (data.length === 0) {
             this.tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Нет данных</td></tr>';
         } else {
@@ -53,7 +60,7 @@ class RostersLoader {
                 this.tbody.appendChild(row);
             });
         }
-        
+
         this.table.style.display = 'table';
     }
 
@@ -80,7 +87,7 @@ class RostersLoader {
     startPeriodicUpdates() {
         this.fetchData();
         this.timerId = setInterval(() => this.fetchData(), this.updateInterval);
-        console.log(`🔄 Периодическое обновление запущено (каждые ${this.updateInterval / 60000} мин)`);
+        console.log(`Периодическое обновление запущено (каждые ${this.updateInterval / 60000} мин)`);
     }
 
     stopPeriodicUpdates() {
@@ -90,14 +97,11 @@ class RostersLoader {
     }
 }
 
-// ===== Инициализация =====
 document.addEventListener('DOMContentLoaded', () => {
     const rostersTable = document.getElementById('rosters-table');
     if (rostersTable) {
         const loader = new RostersLoader();
         loader.startPeriodicUpdates();
-        
-        // Остановка таймера при уходе со страницы
         window.addEventListener('beforeunload', () => loader.stopPeriodicUpdates());
     }
 });
