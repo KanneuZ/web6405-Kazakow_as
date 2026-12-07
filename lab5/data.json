@@ -31,18 +31,11 @@
   ],
   "users": [
     {
-      "username": "123",
-      "password": "A123456",
+      "username": "12312312",
+      "password": "A123123",
       "consent": true,
-      "timestamp": "07.12.2026, 20:57:27",
+      "timestamp": "07.12.2026, 21:34:11",
       "id": 1
-    },
-    {
-      "username": "123",
-      "password": "A123456",
-      "consent": true,
-      "timestamp": "07.12.2026, 20:57:52",
-      "id": 2
     }
   ]
 }

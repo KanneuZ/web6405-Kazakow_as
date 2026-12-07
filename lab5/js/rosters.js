@@ -1,10 +1,9 @@
 class RostersLoader {
     constructor() {
-        this.apiUrl = 'http://localhost:3000/rosters';
-        this.updateInterval = 5 * 60 * 1000; // 5 минут
+        this.apiUrl = 'http://localhost:3000/rosters'; // Порт 8000 для mock-json-server
+        this.updateInterval = 5 * 60 * 1000;
         this.timerId = null;
         
-        // DOM-элементы
         this.loader = document.getElementById('rosters-loader');
         this.errorBox = document.getElementById('rosters-error');
         this.table = document.getElementById('rosters-table');
@@ -26,17 +25,12 @@ class RostersLoader {
             }
             
             const data = await response.json();
-            
-            if (!Array.isArray(data)) {
-                throw new Error('Неверный формат данных от сервера');
-            }
-            
             this.renderTable(data);
             this.updateMeta(data.length);
-            console.log(`✅ Данные ростеров обновлены: ${new Date().toLocaleTimeString()}`);
+            console.log(`Данные ростеров обновлены: ${new Date().toLocaleTimeString()}`);
         } catch (error) {
-            console.error('❌ Ошибка загрузки:', error);
-            this.showError(`Не удалось загрузить данные: ${error.message}. Проверьте, запущен ли mock-json-server.`);
+            console.error('Ошибка загрузки:', error);
+            this.showError(`Не удалось загрузить данные: ${error.message}`);
         } finally {
             this.showLoader(false);
         }
@@ -84,7 +78,7 @@ class RostersLoader {
     }
 
     startPeriodicUpdates() {
-        this.fetchData(); // Первый запуск сразу
+        this.fetchData();
         this.timerId = setInterval(() => this.fetchData(), this.updateInterval);
         console.log(`🔄 Периодическое обновление запущено (каждые ${this.updateInterval / 60000} мин)`);
     }
@@ -92,7 +86,6 @@ class RostersLoader {
     stopPeriodicUpdates() {
         if (this.timerId) {
             clearInterval(this.timerId);
-            console.log('⏸ Периодическое обновление остановлено');
         }
     }
 }

@@ -131,7 +131,7 @@ class FormValidator {
     async submitToServer(userData) {
         this.submitBtn.disabled = true;
         this.showStatus('Отправка данных...', 'loading');
-
+    
         try {
             const response = await fetch('http://localhost:3000/users', {
                 method: 'POST',
@@ -143,24 +143,23 @@ class FormValidator {
                     timestamp: userData.timestamp
                 })
             });
-
+    
             if (!response.ok) {
                 throw new Error(`Ошибка сервера: ${response.status}`);
             }
-
+    
             const result = await response.json();
             console.log('Данные успешно сохранены на сервере:', result);
             this.showStatus('Данные успешно отправлены на сервер!', 'success');
             this.form.reset();
             
-            // Сбрасываем стили полей
             for (const fieldName in this.fields) {
                 this.fields[fieldName].input.classList.remove('form__input--success');
                 this.fields[fieldName].hint.classList.remove('form__hint--visible');
             }
         } catch (error) {
             console.error('Ошибка отправки:', error);
-            this.showStatus(`Ошибка: ${error.message}. Убедитесь, что mock-json-server запущен.`, 'error');
+            this.showStatus(`Ошибка: ${error.message}`, 'error');
         } finally {
             this.submitBtn.disabled = false;
         }
