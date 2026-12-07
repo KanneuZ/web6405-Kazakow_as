@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosters — Bolt Action Army Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a href="index.html" class="sidebar__logo">Bolt Action<br>Army Builder</a>
+        <nav class="sidebar__nav">
+            <a href="index.html" class="sidebar__link">Dashboard</a>
+            <a href="rosters.html" class="sidebar__link sidebar__link--active">Rosters</a>
+            <a href="factions.html" class="sidebar__link">Factions</a>
+            <a href="battle.html" class="sidebar__link">Battle report</a>
+            <a href="about.html" class="sidebar__link">About</a>
+            <a href="login.html" class="sidebar__link">Авторизация</a>
+        </nav>
+    </aside>
+    <main class="content">
+        <h1 class="content__title">All Rosters</h1>
+        <p class="text-muted" style="margin-bottom: 16px;">
+            Всего ростеров: <span class="text-accent" id="rosters-count">—</span>
+            <span class="text-small" id="last-update" style="margin-left: 12px;"></span>
+        </p>
+        <div class="card">
+            <!-- Требование 3: данные загружаются асинхронно -->
+            <div id="rosters-loader" class="loader">Загрузка данных...</div>
+            <div id="rosters-error" class="error-message" style="display: none;"></div>
+            <table class="data-table" id="rosters-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th class="text-left">Name</th>
+                        <th class="text-center">Point</th>
+                        <th class="text-center">Access</th>
+                        <th class="text-right">Creation date</th>
+                    </tr>
+                </thead>
+                <tbody id="rosters-body"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<!-- Требование 4: периодическое обновление данных -->
+<script src="js/rosters.js"></script>
+</body>
+</html>
