@@ -1,0 +1,48 @@
+{
+  "rosters": [
+    {
+      "id": 1,
+      "name": "German Infantry 1000pts",
+      "points": 1000,
+      "access": "Public",
+      "date": "12-03-2026"
+    },
+    {
+      "id": 2,
+      "name": "Soviet Tank Company",
+      "points": 1250,
+      "access": "Private",
+      "date": "05-03-2026"
+    },
+    {
+      "id": 3,
+      "name": "US Airborne",
+      "points": 750,
+      "access": "Public",
+      "date": "28-02-2026"
+    },
+    {
+      "id": 4,
+      "name": "Japanese Banzai",
+      "points": 1000,
+      "access": "Private",
+      "date": "20-02-2026"
+    }
+  ],
+  "users": [
+    {
+      "username": "123",
+      "password": "A123456",
+      "consent": true,
+      "timestamp": "07.12.2026, 20:57:27",
+      "id": 1
+    },
+    {
+      "username": "123",
+      "password": "A123456",
+      "consent": true,
+      "timestamp": "07.12.2026, 20:57:52",
+      "id": 2
+    }
+  ]
+}
